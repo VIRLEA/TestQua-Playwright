@@ -1,5 +1,5 @@
 Name: Virlea Marie M. Cabanes
-Yr & Sec: BSIT - 3C
+(BSIT - 3C)
 
 ---
 
