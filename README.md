@@ -1,7 +1,5 @@
-Name: Virlea Marie M. Cabanes
-(BSIT - 3C)
-
----
+**Name:** Virlea Marie M. Cabanes  
+**Yr & Sec:** BSIT - 3C
 
 # Josefina Hotel - Playwright E2E Tests
 
@@ -11,35 +9,54 @@ Playwright and the Page Object Model.
 ## Modules tested
 
 1. **Rooms** (`tests/rooms.spec.js`): room cards, prices, carousel controls, View Room navigation
-2. **FAQ** (`tests/faq.spec.js`): accordion questions and answers
+2. **FAQ** (`tests/faq.spec.js`): accordion questions and answers, keyboard and mobile checks
 
-Login is handled by a reusable helper (`pages/LoginPage.js`) called in
-`beforeEach`, and is not counted as a tested module.
+Login is handled by a reusable helper (`pages/LoginPage.js`) that is called from a
+fixture, and is not counted as a tested module.
 
 ## Project structure
 
-    pages/        Page objects (locators and actions)
-    tests/        Spec files (assertions)
-    utils/        Test data
-    playwright.config.js
+```
+fixtures/     Custom fixtures (logged-in page objects)
+pages/        Page objects (locators and actions)
+tests/        Spec files (assertions)
+utils/        Test data
+playwright.config.js
+```
 
 ## Setup
 
-1. Install Node.js (LTS)
+1. Install Node.js (LTS).
 2. Install dependencies:
-   npm install
-   npx playwright install
-3. Set the test account (register one in the app first):
-   utils/testData.js, or the environment variables
-   TEST_USERNAME and TEST_PASSWORD
+
+```bash
+npm install
+npx playwright install
+```
+
+3. Register a test account in the app, then put its username and password in
+   `utils/testData.js`, or set the environment variables `TEST_USERNAME` and
+   `TEST_PASSWORD`.
 
 ## Run the tests
 
-    npx playwright test                       # all tests, both browsers
-    npx playwright test --project=chromium    # one browser
-    npx playwright test --headed              # watch the browser
-    npx playwright test --reporter=html       # generate the HTML report
-    npx playwright show-report                # open the report
+```bash
+# All tests, both browsers
+npx playwright test
+
+# One browser only
+npx playwright test --project=chromium
+
+# Watch the browser while it runs
+npx playwright test --headed
+
+# Generate and open the HTML report
+npx playwright test --reporter=html
+npx playwright show-report
+
+# Run only smoke tests
+npx playwright test --grep @smoke
+```
 
 ## Design notes
 
@@ -53,4 +70,4 @@ Login is handled by a reusable helper (`pages/LoginPage.js`) called in
 - **Session handling:** the app does not keep its login in cookies or localStorage,
   so `storageState` could not restore it. Login is done per test through a fixture instead.
 - **Timeouts:** raised in `playwright.config.js` because the deployed app responds slowly.
-- **Tags:** `@smoke` and `@a11y`. Run with `npx playwright test --grep @smoke`.
+- **Tags:** `@smoke` and `@a11y`.
